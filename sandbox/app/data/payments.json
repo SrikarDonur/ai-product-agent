@@ -1,0 +1,8 @@
+[
+  { "id": "PAY-1001", "customer": "Customer A", "settledAt": "2026-12-09T19:00:00.000Z", "amountPaise": 1000000, "status": "settled" },
+  { "id": "PAY-1002", "customer": "Customer B", "settledAt": "2026-12-10T10:00:00.000Z", "amountPaise": 8000000, "status": "settled" },
+  { "id": "PAY-1003", "customer": "Customer C", "settledAt": "2026-12-10T18:45:00.000Z", "amountPaise": 2000000, "status": "settled" },
+  { "id": "PAY-1004", "customer": "Customer D", "settledAt": null, "amountPaise": 500000, "status": "pending" },
+  { "id": "PAY-1005", "customer": "Customer E", "settledAt": "2026-12-11T08:30:00.000Z", "amountPaise": 4500000, "status": "settled" },
+  { "id": "PAY-1006", "customer": "Customer F", "settledAt": "2026-12-10T05:00:00.000Z", "amountPaise": 300000, "status": "refunded" }
+]

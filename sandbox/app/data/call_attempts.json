@@ -1,0 +1,7 @@
+[
+  { "id": "CALL-501", "agent": "AG-17", "customer": "CUST-104", "attemptedAt": "2026-12-10T02:20:00.000Z", "result": "blocked_outside_window" },
+  { "id": "CALL-502", "agent": "AG-17", "customer": "CUST-118", "attemptedAt": "2026-12-10T02:40:00.000Z", "result": "connected" },
+  { "id": "CALL-503", "agent": "AG-09", "customer": "CUST-207", "attemptedAt": "2026-12-10T13:25:00.000Z", "result": "connected" },
+  { "id": "CALL-504", "agent": "AG-17", "customer": "CUST-221", "attemptedAt": "2026-12-10T13:30:00.000Z", "result": "blocked_outside_window" },
+  { "id": "CALL-505", "agent": "AG-17", "customer": "CUST-318", "attemptedAt": "2026-12-10T13:42:00.000Z", "result": "blocked_outside_window" }
+]

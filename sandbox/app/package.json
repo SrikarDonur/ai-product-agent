@@ -1,0 +1,10 @@
+{
+  "name": "collections-sandbox-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FICTIONAL sample application used as the agent's investigation target. Contains a deliberately seeded bug.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}

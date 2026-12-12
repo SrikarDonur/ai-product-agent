@@ -1,0 +1,10 @@
+{
+  "businessTimezone": "Asia/Kolkata",
+  "callingWindow": {
+    "start": "08:00",
+    "end": "19:00",
+    "owner": "Compliance",
+    "policyRef": "CP-7 (fictional)",
+    "changeControl": "Any change requires written Compliance approval"
+  }
+}
