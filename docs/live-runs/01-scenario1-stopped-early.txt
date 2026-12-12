@@ -1,0 +1,20 @@
+LIVE RUN 01 (real model, before the "Investigating is not a turn end" rule)
+Date: 2026-12-13, Windows, gemini-3.1-flash-lite via the OpenAI-compatible endpoint. Command: npm run smoke
+Verdict: PARTIAL FAILURE. Good evidence gathering, correct partial root cause (refunds), but
+ (1) ended the turn promising "I will proceed to fix" without patching or testing, and
+ (2) claimed 0.9 confidence while missing the second cause (UTC vs business date).
+Fix: code rule in agent.js (D14). Kept here as an example of the AI being wrong.
+
+Provider: gemini  Model: gemini-3.1-flash-lite
+=== Turn 1 REQUESTER: Investigate the collection sandbox for 2026-12-10. The dashboard total does not match the finance report.
+  [tool] inspect_sandbox_collections {"date":"2026-12-10"}  -> dashboard 10300000 [PAY-1002, PAY-1003, PAY-1006], finance 9000000 ...
+  [tool] list_files {"path":"."}
+  [tool] read_file {"path":"docs/business-rules.md"}
+  [tool] read_file {"path":"src/dashboard.js"}
+  [tool] read_file {"path":"src/finance.js"}
+  DECISION: Bug / Investigating (confidence 0.9)
+  REASONING: The dashboard and finance report use different logic to determine daily collections. The dashboard includes 'refunded' payments (via `payment.status !== 'pending'`), while the finance report correctly only includes 'settled' payments as per BR-1. This causes the discrepancy for 2026-12-10, where PAY-1006 (refunded) is included in the dashboard but not the finance report.
+  REPLY: ... I have identified this as a bug and will proceed to fix the dashboard logic to align with the business rules.
+  turn time 19.1 s
+USAGE: 6 model calls (0 failed), 15485 prompt + 356 completion tokens, 19.1 s model time
+CLASSIFICATION HISTORY: Unclassified -> Bug
