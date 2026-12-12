@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>Casework | AI operations workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">c<span>.</span></div><div><strong>casework</strong><small>OPERATIONS WORKSPACE</small></div></div>
+      <button id="new-case" class="new-case"><span aria-hidden="true">+</span> New case</button>
+      <div class="section-label"><span>YOUR WORKSPACE</span><span class="section-count" id="case-count">0</span></div>
+      <div class="side-heading"><span class="side-icon">&#9638;</span> All cases <span id="side-count">0</span></div>
+      <a class="sandbox-link" href="/sandbox"><span aria-hidden="true">&#9639;</span> Collection sandbox <span aria-hidden="true">&#8599;</span></a>
+      <div class="section-label recent-label"><span>RECENT CASES</span></div>
+      <div id="case-list" class="case-list"></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><div><strong>Local workspace</strong><small id="mode-label">Connecting</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">All cases</strong></div><div class="top-right"><span class="local-label"><span class="status-dot"></span> LOCAL SANDBOX</span><label class="user-label" for="user-select">ACTING AS (DEMO LOGIN)</label><select id="user-select" class="user-select"></select></div></header>
+      <div class="content">
+        <div class="page-heading"><div><div class="eyebrow"><span></span> CASE MANAGEMENT</div><h1>Let's get to the bottom of it<span>.</span></h1><p>Turn unclear requests into clear next steps.</p></div><div class="heading-note"><span class="note-icon">&#10035;</span><div><strong>One place to make progress</strong><small>From first question to resolution</small></div></div></div>
+        <div class="workspace">
+          <section class="conversation-panel" aria-label="Case conversation">
+            <div class="panel-header"><div><div class="panel-kicker">CASE CONVERSATION <span id="case-number"></span></div><h2 id="case-title">Start with the problem</h2></div><span class="case-status" id="case-status">NEW CASE</span></div>
+            <div id="conversation" class="conversation">
+              <div id="welcome" class="welcome"><div class="welcome-symbol">&#10035;</div><h3>What needs attention?</h3><p>Share a problem or idea in your own words.</p><div class="examples-label">TRY AN EXAMPLE</div><div class="examples"><button data-example="The collection dashboard is showing incorrect numbers.">Incorrect dashboard numbers <span>&#8599;</span></button><button data-example="We need AI to improve agent productivity.">Improve agent productivity <span>&#8599;</span></button><button data-example="The system is not allowing agents to call customers after 7 PM. Please fix this.">Calling after 7 PM <span>&#8599;</span></button></div></div>
+            </div>
+            <form id="message-form" class="composer"><label class="sr-only" for="message">Describe your request</label><textarea id="message" placeholder="Describe a problem, share context, or ask a question..." rows="2" maxlength="4000" required></textarea><div class="composer-footer"><span id="composer-hint">Details help us find the right next step</span><button id="send" type="submit">Send message <span>&#8593;</span></button></div></form>
+          </section>
+          <aside class="detail-panel"><div class="detail-header"><span>CASE DETAILS</span><span class="detail-asterisk">&#10035;</span></div><div class="detail-section"><div class="detail-label">CLASSIFICATION</div><div id="classification" class="classification"><span class="classification-icon">&#9671;</span><span>Not yet classified</span></div><p id="reasoning" class="detail-copy">Classification and reasoning will appear here as the case develops.</p><ul id="class-history" class="class-history"></ul><p id="usage" class="detail-copy"></p></div><div class="detail-section"><div class="detail-label">WORKFLOW</div><div class="workflow-item"><span class="workflow-dot"></span><div><strong id="workflow-status">Awaiting a request</strong><small id="workflow-caption">No action taken yet</small></div></div><button id="resolution" class="secondary-button" hidden>Mark as resolved</button></div><div class="detail-section product-section" id="product-section" hidden><div class="detail-label">PRODUCT</div><div id="product"></div></div><div class="detail-section activity-section"><div class="activity-heading"><span class="detail-label">ACTIVITY LOG</span><span id="event-count">0</span></div><div id="activity" class="activity-empty">Decisions and evidence will appear here.</div></div><div class="safety-note"><span>&#9671;</span><p><strong>Human in control</strong><br>Only the person who raised a case can confirm its resolution. The agent works on a fictional sandbox app; no production systems are connected.</p></div></aside>
+        </div>
+        <footer><span>CASEWORK <span class="footer-dot">&#9679;</span> LOCAL PROTOTYPE</span><span>Built for thoughtful problem solving</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="resolution-dialog"><form id="resolution-form"><h2 id="dialog-title">Confirm resolution</h2><p id="dialog-description">What was checked with the requester?</p><label for="resolution-note">Confirmation note</label><textarea id="resolution-note" rows="3" required maxlength="4000" placeholder="Describe the outcome..."></textarea><div class="dialog-actions"><button type="button" id="cancel-resolution" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Confirm</button></div></form></dialog>
+  <dialog id="prd-dialog" class="prd-dialog"><h2>PRD</h2><pre id="prd-content" class="prd-content"></pre><div class="dialog-actions"><button type="button" id="close-prd" class="secondary-button">Close</button></div></dialog>
+</body>
+</html>

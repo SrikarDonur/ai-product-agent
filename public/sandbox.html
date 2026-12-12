@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections | Casework sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/sandbox.css">
+  <script type="module" src="/sandbox.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="mark">c.</span><span>casework <small>/ SANDBOX</small></span></a><a class="return" href="/">&#8592; Back to cases</a></header>
+  <main>
+    <div class="breadcrumb">SANDBOX <span>/</span> COLLECTIONS</div>
+    <div class="heading"><div><div class="eyebrow"><span></span> OPERATIONS OVERVIEW</div><h1>Collections</h1><p>Settlement activity and finance reconciliation</p></div><div class="environment"><span></span> FICTIONAL DATA</div></div>
+    <section class="toolbar" aria-label="Report filters"><div><strong>Daily summary</strong><small>Settled payments for the selected date</small></div><label for="report-date">REPORT DATE</label><input id="report-date" type="date" value="2026-12-10" required></section>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section class="metrics" aria-label="Collection totals">
+      <article class="metric"><div class="metric-heading"><span>DASHBOARD COLLECTIONS</span><span class="metric-icon">&#8599;</span></div><div class="amount" id="dashboard-total">&mdash;</div><p>Settled amount <span id="dashboard-count"></span></p></article>
+      <article class="metric"><div class="metric-heading"><span>FINANCE REPORT</span><span class="metric-icon finance-icon">&#9636;</span></div><div class="amount" id="finance-total">&mdash;</div><p>Settled amount <span id="finance-count"></span></p></article>
+      <article class="metric difference"><div class="metric-heading"><span>DIFFERENCE</span><span class="metric-icon difference-icon">&#8776;</span></div><div class="amount" id="difference-total">&mdash;</div><p>Dashboard minus finance</p></article>
+    </section>
+    <section class="ledger"><div class="ledger-header"><div><div class="eyebrow">TRANSACTION HISTORY</div><h2>Payment ledger</h2><p>All sample records, including pending payments</p></div><span class="record-count" id="record-count">0 RECORDS</span></div><div class="table-wrap"><table><thead><tr><th>PAYMENT</th><th>CUSTOMER</th><th>SETTLED AT (UTC)</th><th>INDIA DATE</th><th>STATUS</th><th class="numeric">AMOUNT</th></tr></thead><tbody id="payments"></tbody></table></div></section>
+    <footer><span>CASEWORK <span>&#9679;</span> COLLECTIONS SANDBOX</span><span>Read-only sample data</span></footer>
+  </main>
+</body>
+</html>
