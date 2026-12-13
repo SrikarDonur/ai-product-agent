@@ -1,4 +1,4 @@
-# Casework: an autonomous product and engineering agent
+﻿# Casework: an autonomous product and engineering agent
 
 People describe a problem in plain language ("the collection dashboard is showing incorrect numbers", "we need AI to improve agent productivity"). Casework owns the case:
 - it investigates a sample application with tools and classifies the request
@@ -37,14 +37,13 @@ Without a key, the UI works but the agent refuses with a clear message. There is
 
 **No API key is included in this repository, by design.** Keys are personal, and committing one would leak it.
 
-- **To run the live agent,** use your own key. A free Google Gemini key takes about 2 minutes (see `docs/SETUP.md` §5); an OpenAI key also works. Set it as an environment variable in your terminal; no code or config changes are needed.
+- **To run the live agent,** use your own key. A free Google Gemini key takes about 2 minutes (see `docs/SETUP.md` Â§5); an OpenAI key also works. Set it as an environment variable in your terminal; no code or config changes are needed.
 - **Without any key,** you can still check most of the system:
   - `npm test` runs 43 offline tests of every safety rule: tool jail, read-only SQL, workspace-only patches, PR gate, conflict detection, approval gates, RBAC, append-only audit, retries and repair.
   - `npm start` opens the UI, with the demo users and the `/sandbox` page that shows the seeded bug.
   - Recorded **real-model** runs:
     - `eval/results/`: baseline v1, v2 and v3 summaries, plus `run-*.json` files with full transcripts, every tool call and every grader check
     - `docs/live-runs/`: smoke-test transcripts, including failures
-- The demo video shows the full flow running live.
 
 ## Commands
 

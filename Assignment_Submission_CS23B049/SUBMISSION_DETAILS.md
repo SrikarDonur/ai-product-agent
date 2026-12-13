@@ -1,4 +1,4 @@
-# Assignment Submission: Autonomous AI Product & Engineering Agent
+﻿# Assignment Submission: Autonomous AI Product & Engineering Agent
 
 | Field | Details |
 |---|---|
@@ -6,7 +6,6 @@
 | Roll Number | CS23B049 |
 | GitHub Repository | https://github.com/SrikarDonur/ai-product-agent |
 | CV | SrikarVilasDonur_CV (in this folder) |
-| Demonstration video | (link to be added) |
 
 ## Project: Casework
 An autonomous product and engineering agent. It takes ambiguous requests from business users, investigates a sandbox application with tools whose safety rules are enforced in code, classifies the request, and then either:

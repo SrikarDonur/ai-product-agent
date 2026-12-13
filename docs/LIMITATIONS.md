@@ -1,10 +1,10 @@
-# Known limitations and unresolved problems
+﻿# Known limitations and unresolved problems
 
 This document says plainly what Casework does **not** do, what is **simulated**, and which problems are **known but unresolved**. Where a limitation was found by measurement, the evidence is linked.
 
 Related documents:
 - `docs/ARCHITECTURE.md`: design
-- `docs/DECISIONS.md`: why things are the way they are (D1–D22)
+- `docs/DECISIONS.md`: why things are the way they are (D1â€“D22)
 - `EVALUATION.md` and `eval/results/`: measurements
 
 **Legend:**
@@ -33,7 +33,7 @@ Related documents:
 ### B. Intelligent classification
 | Requirement | Status | Notes |
 |---|---|---|
-| Bug / Feature / Enhancement / Operational / Duplicate | Built | Validated enum; no classification gate failed in any live run (v1–v3), though Duplicate was never chosen: the likely-duplicate case ended as Bug |
+| Bug / Feature / Enhancement / Operational / Duplicate | Built | Validated enum; no classification gate failed in any live run (v1â€“v3), though Duplicate was never chosen: the likely-duplicate case ended as Bug |
 | Explain the classification | Built | Reasoning and confidence stored per decision |
 | Revisit when information changes | Built | `decisions.previous_classification` gives the history (S3-revision) |
 | Duplicate detection | Partial | `search_cases` is keyword overlap on titles only; no semantic matching, no merging of duplicate cases |
@@ -76,7 +76,7 @@ Related documents:
 | Previously resolved bugs, historical PRDs | **Not built** | Past cases are searchable by title only; their content and PRDs are not retrieved into new cases |
 | Product documentation, org business rules | Partial | One business-rules document in the sandbox, read by the agent on demand |
 | Duplicate or recurring issues | Partial | See duplicate detection above |
-| Learning from incorrect decisions and human feedback | **Not built** | Corrections are recorded (decisions, rejections, reopenings) but never fed back into future prompts. Improvement happened by hand through the evaluation loop (v1 → v2 → v3) |
+| Learning from incorrect decisions and human feedback | **Not built** | Corrections are recorded (decisions, rejections, reopenings) but never fed back into future prompts. Improvement happened by hand through the evaluation loop (v1 â†’ v2 â†’ v3) |
 | Conflicting or outdated information | Partial | Conflicting *requirements* are handled in code; conflicting or outdated *documents* are not detected |
 
 ### Technical expectations
@@ -87,11 +87,11 @@ Related documents:
 | Tool calling and autonomous execution | Built | 15 tools, bounded loop |
 | Persistent memory and workflow state | Built | SQLite |
 | Human-in-the-loop | Built | Resolution, requirement agreement, conflict resolution, approvals |
-| Role-based access control | Built (demo identity) | Server-side checks; **not authentication** (§3.1) |
+| Role-based access control | Built (demo identity) | Server-side checks; **not authentication** (Â§3.1) |
 | Observability and auditability | Built | Events, decisions, `model_calls` |
 | Failure handling and recovery | Built | Retry, repair, budget escalation, status preserved on errors |
 | AI evaluation and quality measurement | Built | 17-case live evaluation, deterministic graders, fault injection |
-| Latency and cost awareness | Partial | Measured per call; limited optimisation (§2.7) |
+| Latency and cost awareness | Partial | Measured per call; limited optimisation (Â§2.7) |
 
 ### Deliverables
 | Deliverable | Status |
@@ -103,7 +103,7 @@ Related documents:
 | Sandbox for bug investigation | Built: `sandbox/app` |
 | Evaluation framework with cases and results | Built: `eval/`, `EVALUATION.md`, `eval/results/` |
 | Setup instructions | Built: `README.md` |
-| Demo video | Script in `docs/DEMO.md`; recording is a separate step |
+| Demo video | Not required for this submission (confirmed by the evaluators); walkthrough script in `docs/DEMO.md` |
 | Limitations documentation | This file |
 
 ---
@@ -120,7 +120,7 @@ Each item lists the evidence, its impact, what currently limits the damage and t
 - **Next step:** a mandate gate (`apply_patch` only after an explicit fix request, or a Bug classification the requester confirmed) plus a quoted link to the request. Then re-measure S1-vague to quantify the cost to autonomy.
 
 ### 2.2 Poor confidence calibration (open)
-- **Evidence:** the soft check "not ≥ 0.9 while still asking or escalating" passed in 5/16 runs (v1), 5/10 (v2) and 2/3 (v3). Live runs show confidence 1.0 on Operational classifications made without reading the dialer code.
+- **Evidence:** the soft check "not â‰¥ 0.9 while still asking or escalating" passed in 5/16 runs (v1), 5/10 (v2) and 2/3 (v3). Live runs show confidence 1.0 on Operational classifications made without reading the dialer code.
 - **Impact:** confidence can't be used for routing or auto-approval decisions; reviewers must not trust the number.
 - **Mitigation now:** confidence drives nothing in the code. Every gate is based on facts (tests, approvals, conflicts).
 - **Deliberately not done:** clamping confidence in code to pass the metric (D20). That would hide the problem.
@@ -133,8 +133,8 @@ Each item lists the evidence, its impact, what currently limits the damage and t
 - **Next step:** semantic matching of new requirements against existing ones (embedding or LLM comparison) before choosing a key.
 
 ### 2.4 Step budget exhaustion and scope creep (partly resolved)
-- **Evidence:** in v1, 7 of 17 cases used all 16 model calls. v2 (do-what-was-asked rule, budget notice, repair without tools) brought the fixed cases down to 5–7 calls. Investigation cases still often use 14–17 calls (S1-full, S5, U-duplicate).
-- **Impact:** latency of 60–100 s per turn and high token cost on bug cases.
+- **Evidence:** in v1, 7 of 17 cases used all 16 model calls. v2 (do-what-was-asked rule, budget notice, repair without tools) brought the fixed cases down to 5â€“7 calls. Investigation cases still often use 14â€“17 calls (S1-full, S5, U-duplicate).
+- **Impact:** latency of 60â€“100 s per turn and high token cost on bug cases.
 - **Mitigation now:** a hard budget with a code-filed escalation, so the agent never loops forever.
 
 ### 2.5 Requirement-gathering quality is only partly measured (open)
@@ -145,10 +145,10 @@ Each item lists the evidence, its impact, what currently limits the damage and t
 - **Each case was run once** per prompt version, so variance between runs of a non-deterministic model is unknown.
 - **The builder wrote the cases.** The "unseen" ones (U-*) are only partly independent of the design.
 - **v2 and v3 were partial re-runs**, not a full 17-case run of the final version.
-- **Next step:** 3–5 repeats per case, cases written by someone else, and a full run on the final version before any claim of a pass rate.
+- **Next step:** 3â€“5 repeats per case, cases written by someone else, and a full run on the final version before any claim of a pass rate.
 
 ### 2.7 Cost grows with case length (open)
-- **Evidence:** the full history and every tool result in a turn are resent on each call. Prompt tokens dominate: about 790k prompt vs 9k completion tokens in baseline v1, and 5k–105k tokens per case.
+- **Evidence:** the full history and every tool result in a turn are resent on each call. Prompt tokens dominate: about 790k prompt vs 9k completion tokens in baseline v1, and 5kâ€“105k tokens per case.
 - **Mitigation now:** clipping (tool results to 6,000 characters, history events to 1,500), a step budget and the stop-looking rule. All usage is measured.
 - **Next step:** summarise older turns, cache the system prompt and tool definitions where the provider supports it, and route simple turns to fewer calls.
 
@@ -191,7 +191,7 @@ Each item lists the evidence, its impact, what currently limits the damage and t
 - **Remaining risk:** an injection could still steer *investigation* or *wording*, for example persuading the agent to patch something or to say something misleading. The eval covered one injection variant (F-injection: passed in v2); it is not an exhaustive red-team test.
 
 ### 3.7 Concurrency and durability
-- **One agent run per case at a time.** Others get 409, so a long run blocks that case for up to about 1–2 minutes.
+- **One agent run per case at a time.** Others get 409, so a long run blocks that case for up to about 1â€“2 minutes.
 - **No job queue.** A server restart mid-run loses the in-flight turn. The user's message is already saved, so it can be re-sent, but partial tool events from the lost turn remain in the history.
 - **SQLite with one process:** fine for a prototype, not for many users.
 
@@ -219,9 +219,9 @@ Each item lists the evidence, its impact, what currently limits the damage and t
 |---|---|---|---|
 | 1 | Mandate gate for `apply_patch` plus re-measurement (D22) | 2.1 | half a day |
 | 2 | Full evaluation run of the final version, 3 repeats per case | 2.6 | half a day plus API quota |
-| 3 | Follow-up scheduler: stale cases, pending approvals, owner nudges into an outbox | §1 E | 1 day |
+| 3 | Follow-up scheduler: stale cases, pending approvals, owner nudges into an outbox | Â§1 E | 1 day |
 | 4 | Semantic requirement matching | 2.3 | 1 day |
 | 5 | Evidence-based confidence | 2.2 | 1 day |
 | 6 | Context summarisation and prompt caching | 2.7 | 1 day |
-| 7 | Container per test run, SSO | 3.1, 3.2 | 2–3 days |
-| 8 | Real integrations behind the existing tool interface (GitHub, Jira, Slack) | §1 C, D, E | several days each |
+| 7 | Container per test run, SSO | 3.1, 3.2 | 2â€“3 days |
+| 8 | Real integrations behind the existing tool interface (GitHub, Jira, Slack) | Â§1 C, D, E | several days each |
