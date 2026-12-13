@@ -12,7 +12,7 @@ The model decides; **the code decides what is allowed**. Every safety rule is en
 
 ## Quick start (Windows, PowerShell)
 
-Requirements: Node.js 22.5 or later (tested on 22 and 26). There are no packages to install.
+Requirements: Node.js 22.13+ or 23.4+ (built-in `node:sqlite`; tested on 22 and 26). There are no packages to install. **Full step-by-step setup and troubleshooting: `docs/SETUP.md`.**
 
 ```powershell
 cd "<project folder>"
@@ -32,6 +32,19 @@ Optional settings (set them in the same terminal before `npm start`):
 | `PORT`, `DATABASE_PATH` | Server port and SQLite file (default `cases.sqlite`) |
 
 Without a key, the UI works but the agent refuses with a clear message. There is no fake answer.
+
+## Running without the author's API key
+
+**No API key is included in this repository, by design.** Keys are personal, and committing one would leak it.
+
+- **To run the live agent,** use your own key. A free Google Gemini key takes about 2 minutes (see `docs/SETUP.md` §5); an OpenAI key also works. Set it as an environment variable in your terminal; no code or config changes are needed.
+- **Without any key,** you can still check most of the system:
+  - `npm test` runs 43 offline tests of every safety rule: tool jail, read-only SQL, workspace-only patches, PR gate, conflict detection, approval gates, RBAC, append-only audit, retries and repair.
+  - `npm start` opens the UI, with the demo users and the `/sandbox` page that shows the seeded bug.
+  - Recorded **real-model** runs:
+    - `eval/results/`: baseline v1, v2 and v3 summaries, plus `run-*.json` files with full transcripts, every tool call and every grader check
+    - `docs/live-runs/`: smoke-test transcripts, including failures
+- The demo video shows the full flow running live.
 
 ## Commands
 
@@ -79,7 +92,7 @@ public/          vanilla JS UI
 docs/            DECISIONS (decision log), ARCHITECTURE, LIMITATIONS, DEMO script, live-runs/
 ```
 
-Read in this order: `docs/ARCHITECTURE.md`, `tools.js`, `agent.js`, `store.js`, `server.js`, then `EVALUATION.md`.
+Setup: `docs/SETUP.md`. Read in this order: `docs/ARCHITECTURE.md`, `tools.js`, `agent.js`, `store.js`, `server.js`, then `EVALUATION.md`.
 
 ## Status
 
