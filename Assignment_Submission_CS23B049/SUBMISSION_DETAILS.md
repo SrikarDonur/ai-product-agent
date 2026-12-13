@@ -22,3 +22,6 @@ Every decision and action goes into an append-only audit trail. Quality is measu
 - `docs/LIMITATIONS.md`: known limitations and unresolved problems
 - `docs/DECISIONS.md`: decision log (D1-D22)
 - `docs/DEMO.md`: demo script
+
+## Demo walkthrough
+Captioned walkthrough video (4:22, no voice): `Casework_Demo_Walkthrough.mp4` in this folder. The agent's replies in it are scripted because the AI model could not be connected in the recording environment; every tool run, test result, gate, approval and role check shown is produced by the real application. A live demonstration with the real model is available on request.
